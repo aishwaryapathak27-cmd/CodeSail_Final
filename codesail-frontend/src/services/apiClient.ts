@@ -23,6 +23,13 @@ export async function api<T>(
 
   const body = await res.json().catch(() => ({}));
 
+  // Expired or invalid token: end the session.
+  if (res.status === 401 && token && path !== '/auth/login') {
+    localStorage.removeItem('codesail-token');
+    localStorage.removeItem('codesail-user');
+    window.dispatchEvent(new Event('codesail-unauthorized'));
+  }
+
   if (!res.ok) {
     throw new Error(body.message || 'Request failed');
   }

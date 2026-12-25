@@ -22,7 +22,7 @@ interface LoginResponse {
 export function Login({
   onLogin,
 }: {
-  onLogin: (role: Role) => void;
+  onLogin: (user: LoginResponse['data']['user']) => void;
 }) {
   const nav = useNavigate();
 
@@ -48,7 +48,7 @@ export function Login({
       localStorage.setItem('codesail-token', token);
       localStorage.setItem('codesail-user', JSON.stringify(user));
 
-      onLogin(user.role);
+      onLogin(user);
 
       nav(`/${user.role.toLowerCase()}/dashboard`);
     } catch (err) {
